@@ -23,7 +23,7 @@ vet:
 	$(GO) vet ./...
 
 staticcheck:
-	$(GO) install honnef.co/go/tools/cmd/staticcheck@2024.1.1
+	$(GO) install honnef.co/go/tools/cmd/staticcheck@2026.2.2
 	staticcheck ./...
 
 gosec:
