@@ -238,7 +238,7 @@ func RRData(rr dns.RR) []byte {
 		}
 		out := []byte{r.Hash, r.Flags}
 		out = append(out, byte(r.Iterations>>8), byte(r.Iterations)) //#nosec G115 -- Iterations is uint16; wire format is its big-endian bytes
-		out = append(out, byte(len(salt))) //#nosec G115 -- salt length fits in uint8 on the wire
+		out = append(out, byte(len(salt)))                           //#nosec G115 -- salt length fits in uint8 on the wire
 		out = append(out, salt...)
 		out = append(out, byte(len(next))) //#nosec G115 -- hash length fits in uint8 on the wire
 		out = append(out, next...)

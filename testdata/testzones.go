@@ -486,7 +486,7 @@ func (k *testKey) signRRset(zone string, rrs []dns.RR, tamper bool) *dns.RRSIG {
 		binary.BigEndian.PutUint32(rh[4:8], ttl)
 		msg = append(msg, rh[:]...)
 		var rl [2]byte
-		binary.BigEndian.PutUint16(rl[:], uint16(len(rd)))
+		binary.BigEndian.PutUint16(rl[:], uint16(len(rd))) //#nosec G115 -- test fixture: RDATA length fits in uint16
 		msg = append(msg, rl[:]...)
 		msg = append(msg, rd...)
 	}
