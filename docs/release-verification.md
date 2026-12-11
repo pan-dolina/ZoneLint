@@ -35,8 +35,6 @@ This document lists the checks to run before publishing a release.
    GOOS=linux GOARCH=arm64 go build -trimpath -o dist/zonelint-linux-arm64 ./cmd/zonelint
    GOOS=darwin GOARCH=amd64 go build -trimpath -o dist/zonelint-darwin-amd64 ./cmd/zonelint
    GOOS=darwin GOARCH=arm64 go build -trimpath -o dist/zonelint-darwin-arm64 ./cmd/zonelint
-   GOOS=windows GOARCH=amd64 go build -trimpath -o dist/zonelint-windows-amd64.exe ./cmd/zonelint
-   GOOS=windows GOARCH=arm64 go build -trimpath -o dist/zonelint-windows-arm64.exe ./cmd/zonelint
    ```
 
 6. **Checksums**

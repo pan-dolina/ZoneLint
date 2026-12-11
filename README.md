@@ -90,8 +90,7 @@ go build -o dist/zonelint ./cmd/zonelint
 
 ### From a release
 
-Prebuilt binaries are published per release for Linux/macOS/Windows on amd64
-and arm64. See [`docs/release-verification.md`](docs/release-verification.md).
+Prebuilt binaries are published per release for Linux and macOS on amd64 and arm64. See [`docs/release-verification.md`](docs/release-verification.md).
 
 ## Documentation
 
