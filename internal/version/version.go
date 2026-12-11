@@ -10,7 +10,7 @@ import (
 // runs from a checkout without these flags, the values fall back to the build
 // information recorded by the Go toolchain.
 var (
-	Version = "0.1.0"
+	Version = "0.2.0"
 	Commit  string
 	Date    string
 )
@@ -20,7 +20,7 @@ func init() {
 		for _, s := range Info.Settings {
 			switch s.Key {
 			case "vcs.tag":
-				if Version == "0.1.0" || Version == "" {
+				if Version == "0.2.0" || Version == "" {
 					Version = s.Value
 				}
 			case "vcs.commit":
@@ -40,7 +40,7 @@ func init() {
 func VersionString() string {
 	v := Version
 	if v == "" {
-		v = "0.1.0"
+		v = "0.2.0"
 	}
 	if Commit != "" {
 		return fmt.Sprintf("%s (%s)", v, Commit[:min(12, len(Commit))])

@@ -39,7 +39,7 @@ func TestCLIVersion(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(out.String(), "zonelint 0.1.0") {
+	if !strings.Contains(out.String(), "zonelint 0.2.0") {
 		t.Fatalf("version output: %q", out.String())
 	}
 }
