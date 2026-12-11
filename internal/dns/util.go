@@ -237,7 +237,7 @@ func RRData(rr dns.RR) []byte {
 			return nil
 		}
 		out := []byte{r.Hash, r.Flags}
-		out = append(out, byte(r.Iterations>>8), byte(r.Iterations))
+		out = append(out, byte(r.Iterations>>8), byte(r.Iterations)) //#nosec G115 -- Iterations is uint16; wire format is its big-endian bytes
 		out = append(out, byte(len(salt))) //#nosec G115 -- salt length fits in uint8 on the wire
 		out = append(out, salt...)
 		out = append(out, byte(len(next))) //#nosec G115 -- hash length fits in uint8 on the wire
@@ -265,9 +265,9 @@ func typeBitmap(types []uint16) []byte {
 	}
 	var out []byte
 	for i := 0; i < len(sorted); {
-		window := byte(sorted[i] >> 8)
+		window := byte(sorted[i] >> 8) //#nosec G115 -- type codes are uint16, so >>8 is at most 255
 		last := i
-		for last < len(sorted) && byte(sorted[last]>>8) == window {
+		for last < len(sorted) && byte(sorted[last]>>8) == window { //#nosec G115 -- type codes are uint16, so >>8 is at most 255
 			last++
 		}
 		bits := make([]byte, 32)
@@ -303,14 +303,6 @@ func uncompressedName(n string) []byte {
 		return nil
 	}
 	return buf[:off]
-}
-
-func splitLabels(n string) []string {
-	n = n[:len(n)-1] // strip trailing dot
-	if n == "" {
-		return []string{""}
-	}
-	return strings.Split(n, ".")
 }
 
 func txtRdata(r *dns.TXT) []byte {
