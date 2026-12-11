@@ -65,10 +65,11 @@ Adding a third-party dependency requires an explicit, reviewed change to
 `.github/allowed-modules.txt`; `scripts/check-dependencies.sh` fails the build
 when the release binary links a module not listed there.
 
-`golang.org/x/net` was removed from `.github/allowed-modules.txt` with the
-miekg/dns v1.1.74 upgrade: the library no longer links it into the zonelint
-binary (only its own tests use it). It stays in go.mod as an indirect
-requirement for module-graph pinning.
+With miekg/dns v1.1.74, `golang.org/x/net` is still linked into the zonelint
+binary on Linux (ipv4/ipv6 socket control), but no longer on darwin or
+windows. `.github/allowed-modules.txt` lists the union and is checked by
+`scripts/check-dependencies.sh` on the Linux CI runner; it stays in go.mod
+as an indirect requirement for module-graph pinning.
 
 ## Architecture
 
